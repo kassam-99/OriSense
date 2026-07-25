@@ -89,17 +89,17 @@ void loop() {
   sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
 
-  if (isnan(a.acceleration.x) || isnan(g.gyro.x)) {
+  if (isnan(a.acceleration.z) || isnan(g.gyro.z)) {
     Serial.println("Error: Invalid sensor data");
     delay(700);
     return;
   }
 
-  // Accelerometer X and -X
-  Serial.print("Accel X: ");
-  Serial.print(a.acceleration.x, 2);
-  Serial.print(" , -X: ");
-  Serial.println(-a.acceleration.x, 2);
+  // Accelerometer Z and -Z
+  Serial.print("Accel Z: ");
+  Serial.print(a.acceleration.z, 2);
+  Serial.print(" , -Z: ");
+  Serial.println(-a.acceleration.z, 2);
 
   Serial.println("---");
 

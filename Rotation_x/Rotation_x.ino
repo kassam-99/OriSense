@@ -1,4 +1,4 @@
-// Basic demo for accelerometer readings from Adafruit MPU6050
+// Basic demo for single-axis (X) gyroscope readings from Adafruit MPU6050
 
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
@@ -89,17 +89,18 @@ void loop() {
   sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
 
-  if (isnan(a.acceleration.y) || isnan(g.gyro.y)) {
+  if (isnan(g.gyro.x)) {
     Serial.println("Error: Invalid sensor data");
     delay(700);
     return;
   }
 
-  // Accelerometer Y and -Y
-  Serial.print("Accel Z: ");
-  Serial.print(a.acceleration.z, 2);
-  Serial.print(" , -Z: ");
-  Serial.println(-a.acceleration.z, 2);
+  // Gyroscope X axis (rad/s and deg/s)
+  Serial.print("Rotation X: ");
+  Serial.print(g.gyro.x, 2);
+  Serial.print(" rad/s , ");
+  Serial.print(g.gyro.x * 57.2958, 2);
+  Serial.println(" deg/s");
 
   Serial.println("---");
 

@@ -53,7 +53,7 @@ Here’s what **OriSense** brings to the table:
 2. **Clone or Download**:
    Clone the repository or download the project files:
    ```bash
-   git clone https://github.com/your-repo/OriSense.git
+   git clone https://github.com/kassam-99/OriSense.git
    cd OriSense
    ```
 
@@ -66,29 +66,29 @@ Here’s what **OriSense** brings to the table:
    - Verify connections and ensure proper power supply.
 
 4. **Upload a Sketch**:
-   - Open a `.ino` file (e.g., `MPU-Viewer.ino`) in the Arduino IDE.
+   - Open a sketch's `.ino` file (e.g., `MPU-Viewer/MPU-Viewer.ino`) in the Arduino IDE.
    - Select your board and port under `Tools > Board` and `Tools > Port`.
    - Click `Upload` to program the Arduino.
    - Open the Serial Monitor (`Tools > Serial Monitor`) at 115200 baud to view output.
 
 # Project Structure
 
+Each sketch lives in its own folder whose name matches the `.ino` file, as required by the Arduino IDE (only one `setup()`/`loop()` per sketch folder). Open the folder's `.ino` to load the sketch.
+
 ```
 OriSense/
-├── MPU-Viewer.ino         # Advanced demo with calibration, filtering, and orientation
-├── Accelerometer_x.ino    # Basic accelerometer X-axis readings
-├── Accelerometer_y.ino    # Basic accelerometer Y-axis readings
-├── Accelerometer_z.ino    # Basic accelerometer Z-axis readings
-├── Rotation_x.ino         # Basic accelerometer X-axis readings (duplicate)
-├── Rotation_y.ino         # Basic accelerometer Y-axis readings
-├── Rotation_z.ino         # Basic accelerometer Z-axis readings
-├── MotionSense.ino        # Motion detection with interrupt-based triggers
-├── RotationSense.ino      # Gyroscope readings in rad/s and °/s
-├── DistanceSense.ino      # Distance and velocity estimation from accelerometer
-└── README.md              # Project documentation
+├── MPU-Viewer/MPU-Viewer.ino           # Advanced demo with calibration, filtering, and orientation
+├── Accelerometer_x/Accelerometer_x.ino # Basic accelerometer X-axis readings
+├── Accelerometer_y/Accelerometer_y.ino # Basic accelerometer Y-axis readings
+├── Accelerometer_z/Accelerometer_z.ino # Basic accelerometer Z-axis readings
+├── Rotation_x/Rotation_x.ino           # Single-axis gyroscope X readings (rad/s and °/s)
+├── Rotation_y/Rotation_y.ino           # Single-axis gyroscope Y readings (rad/s and °/s)
+├── Rotation_z/Rotation_z.ino           # Single-axis gyroscope Z readings (rad/s and °/s)
+├── MotionSense/MotionSense.ino         # Motion detection with interrupt-based triggers
+├── RotationSense/RotationSense.ino     # All-axis gyroscope readings in rad/s and °/s
+├── DistanceSense/DistanceSense.ino     # Distance and velocity estimation from accelerometer
+└── README.md                           # Project documentation
 ```
-
-⚠️ **Note**: The `Rotation_x.ino` sketch is a duplicate of `Accelerometer_x.ino`. Consider removing or renaming it to avoid confusion.
 
 # Libraries Used
 
