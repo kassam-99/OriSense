@@ -147,7 +147,7 @@ Each sketch is designed for a specific MPU6050 use case. Below is an overview of
      Temperature: 26.34
      ---
      ```
-   - **Usage**: Upload the sketch, open the Serial Monitor, and keep the sensor stationary during initial calibration (if not pre-calibrated). Use with a Python dashboard (e.g., `Test_1.py`) for real-time monitoring.
+   - **Usage**: Upload the sketch, open the Serial Monitor, and keep the sensor stationary during initial calibration (if not pre-calibrated). Pair with a Python script (see [Serial Output Parsing](#serial-output-parsing) below) for real-time monitoring.
 
 2. **Accelerometer_x.ino**, **Accelerometer_y.ino**, **Accelerometer_z.ino**:
    - **Purpose**: Basic demos for single-axis accelerometer readings (X, Y, Z) with positive and negative values.
@@ -167,6 +167,10 @@ Each sketch is designed for a specific MPU6050 use case. Below is an overview of
      ```
      Adafruit MPU6050 test!
      MPU6050 Found!
+     Accelerometer range set to: +-8G
+     Gyro range set to: +- 500 deg/s
+     Filter bandwidth set to: 21 Hz
+
      Rotation X: 0.00, Y: 0.01, Z: -0.01 rad/s
      Rotation X: 0.00°/s, Y: 0.57°/s, Z: -0.57°/s
      ```
@@ -179,7 +183,7 @@ Each sketch is designed for a specific MPU6050 use case. Below is an overview of
      AccelX:0.03,AccelY:0.01,AccelZ:9.80,GyroX:0.00,GyroY:0.01,GyroZ:-0.01
      Accelerometer Magnitude:9.80
      ```
-   - **Usage**: Upload and connect the MPU6050’s interrupt pin to your Arduino. Monitor for motion-triggered events.
+   - **Usage**: Upload and monitor for motion-triggered events. The sketch polls the MPU6050's motion-interrupt status over I2C (`getMotionInterruptStatus()`), so no hardware interrupt pin needs to be wired.
 
 5. **DistanceSense.ino**:
    - **Purpose**: Estimates velocity and distance by integrating accelerometer data with drift correction.
@@ -197,7 +201,7 @@ Each sketch is designed for a specific MPU6050 use case. Below is an overview of
 3. Upload the sketch and open the Serial Monitor at 115200 baud.
 4. Observe the output, which includes calibrated acceleration, rotation, orientation, and temperature data.
 5. For specific needs, upload other sketches (e.g., `MotionSense.ino` for motion detection).
-6. Pair with a Python script (e.g., `Test_1.py`) to log or visualize data.
+6. Pair with a Python script (see [Serial Output Parsing](#serial-output-parsing) below) to log or visualize data.
 
 ### Serial Output Parsing
 The sketches (especially `MPU-Viewer.ino`) produce structured output with delimiters (e.g., commas, newlines, `---`) for easy parsing. Example Python parsing for `MPU-Viewer.ino`:
@@ -277,7 +281,7 @@ void loop() {
 - **Constants**: Adjust `WINDOW_SIZE` (filter window), `alpha` (complementary filter weight), or `varianceThreshold` (calibration check) for performance tuning.
 - **Integration**: Use `DistanceSense.ino`’s velocity/distance logic in `MPU-Viewer.ino` for motion tracking.
 - **Error Handling**: Enhance `isnan` checks or add retry logic for robust operation.
-- **External Tools**: Pair with Python (e.g., `Test_1.py`) or Processing for data visualization.
+- **External Tools**: Pair with Python (see the [Serial Output Parsing](#serial-output-parsing) example) or Processing for data visualization.
 
 # Future Enhancements
 
@@ -294,7 +298,7 @@ void loop() {
 |-------------|--------------|-----------------------------|
 | Arduino Uno | ✅ Supported | Standard I2C pins (A4, A5)  |
 | Arduino Nano| ✅ Supported | Compact form factor         |
-| ESP32       | ✅ Supported | Wireless capabilities       |
+| ESP32       | ✅ Supported | Wireless capabilities; EEPROM calibration is flash-emulated (handled via `EEPROM.begin()`/`EEPROM.commit()`) |
 | Others      | ✅ Supported | Any I2C-capable Arduino     |
 
 ### Horizontal Rule

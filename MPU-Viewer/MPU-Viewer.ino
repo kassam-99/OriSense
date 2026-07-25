@@ -51,6 +51,10 @@ void saveCalibration() {
   EEPROM.put(EEPROM_GYRO_X, gyroOffsetX);
   EEPROM.put(EEPROM_GYRO_Y, gyroOffsetY);
   EEPROM.put(EEPROM_GYRO_Z, gyroOffsetZ);
+#if defined(ESP32) || defined(ESP8266)
+  // On ESP cores EEPROM is flash-emulated and writes must be committed to persist.
+  EEPROM.commit();
+#endif
   Serial.println("Saved calibration to EEPROM");
 
 }
@@ -152,6 +156,11 @@ void setup(void) {
     gyroXBuffer[i] = gyroYBuffer[i] = gyroZBuffer[i] = 0;
   }
 
+#if defined(ESP32) || defined(ESP8266)
+  // ESP cores emulate EEPROM in flash and require begin() before any access.
+  EEPROM.begin(32);
+#endif
+
   // Load calibration from EEPROM
   loadCalibration();
 
@@ -199,7 +208,7 @@ void loop() {
   gyroX = movingAverage(gyroXBuffer, gyroX);
   gyroY = movingAverage(gyroYBuffer, gyroY);
   gyroZ = movingAverage(gyroZBuffer, gyroZ);
-  bufferIndex++;
+  bufferIndex = (bufferIndex + 1) % WINDOW_SIZE; // keep bounded to avoid int overflow / negative indexing
 
   // Complementary filter for orientation
   float accelRoll = atan2(accelY, accelZ) * 180 / PI;
