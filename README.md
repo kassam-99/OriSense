@@ -5,6 +5,25 @@
 
 Let’s dive in and start sensing motion with OriSense! 🚀
 
+# Data Flow
+
+The diagram below shows how motion data travels from the MPU6050, through an Arduino sketch, and out to the serial port. Unit scaling is handled by the Adafruit library in every sketch; the filtering and calibration stage applies to the advanced sketches (`MPU-Viewer.ino`, `DistanceSense.ino`), while the basic single-axis demos print scaled values directly.
+
+```mermaid
+flowchart LR
+    MPU["MPU6050 sensor<br/>accel + gyro + temp"]
+    subgraph SKETCH["Arduino sketch"]
+        direction TB
+        SCALE["Adafruit_MPU6050 library<br/>raw counts to scaled units<br/>m/s^2, rad/s, degC"]
+        PROC["Filtering and calibration<br/>moving average, complementary filter,<br/>EEPROM offsets"]
+        SCALE --> PROC
+    end
+    OUT["Serial output<br/>Serial Monitor / Python parser"]
+
+    MPU -->|"I2C: SDA to A4, SCL to A5"| SCALE
+    PROC -->|"115200 baud"| OUT
+```
+
 # Features
 
 Here’s what **OriSense** brings to the table:
