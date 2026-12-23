@@ -312,3 +312,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 # Conclusion
 
 **OriSense** is a versatile toolkit for working with the Adafruit MPU6050, offering everything from basic sensor readings to advanced motion processing and distance tracking. Its modular sketches cater to beginners and experts alike, making it perfect for robotics, wearables, IoT, and educational projects. By customizing `MPU-Viewer.ino` or combining features from other sketches, you can tailor OriSense to your specific needs. As an open-source project, it invites contributions to expand its capabilities. Connect your MPU6050, upload a sketch, and start exploring the world of motion sensing today! 🚀
+
+---
+
+Built by **Kassam Dakhlalah** - Robotics & AI Developer, Dubai UAE. 
+Portfolio: **[kassam-dakhlalah.com](https://kassam-dakhlalah.com)** | [CV](https://kassam-dakhlalah.com/assets/Kassam-Dakhlalah-CV.pdf)
