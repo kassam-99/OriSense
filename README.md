@@ -50,6 +50,38 @@ Here’s what **OriSense** brings to the table:
 * **Educational Projects**: Teach sensor interfacing, data processing, and motion physics.
 * **Prototyping**: Quickly test MPU6050 features for custom hardware or research applications.
 
+# Hardware
+
+The sensor needs four wires. A fifth wire from AD0 to GND fixes the I2C address at 0x68.
+
+| MPU6050 pin | Arduino Uno / Nano | ESP32 |
+|---|---|---|
+| VCC | 3.3 V | 3.3 V |
+| GND | GND | GND |
+| SDA | A4 | GPIO21 |
+| SCL | A5 | GPIO22 |
+| AD0 | GND | GND |
+
+**Wiring picture**
+
+![MPU6050 to Arduino Uno](docs/wiring_uno.png)
+
+**Schematic**
+
+![MPU6050 to Arduino Uno, schematic](docs/schematic_uno.svg)
+
+### Parts
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/gy521.jpg" width="250" alt="GY-521 board with the MPU6050"><br><b>GY-521 (MPU6050)</b><br>Motion sensor</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/arduino_uno.jpg" width="250" alt="Arduino Uno R3"><br><b>Arduino Uno</b><br>Default board for the sketches</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/esp32.jpg" width="250" alt="ESP32 dev board"><br><b>ESP32 dev board</b><br>Also supported, with its own I2C pins</td>
+  </tr>
+</table>
+
+The photos show the type of part, not this exact build. Credits: [docs/CREDITS.md](docs/CREDITS.md).
+
 # Installation
 
 ### Prerequisites
